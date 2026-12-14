@@ -1,44 +1,63 @@
 {% load static %}
-<header class="header" style="width: 100%; background-color: #fff; border-bottom: 1px solid #eee; padding: 10px 0;">
-    <div class="header__container" style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+<header style="width: 100%; background-color: #ffffff; border-bottom: 1px solid #eaeaea; box-sizing: border-box; font-family: sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;">
         
-        <!-- Логотип -->
-        <a href="{% url 'projects:project_list' %}" class="header__logo" style="font-weight: 700; color: #1a56db; text-decoration: none; font-size: 24px;">
-            TeamFinder
-        </a>
-
-        <!-- Меню по центру -->
-        <nav class="header__nav" style="display: flex; gap: 30px; align-items: center;">
-            <a href="{% url 'projects:project_list' %}" style="text-decoration: none; color: #333; font-weight: 500;">
-                Главная
+        <!-- Левая часть: Логотип и Навигация -->
+        <div style="display: flex; align-items: center; gap: 40px;">
+            <a href="{% url 'projects:project_list' %}" style="font-size: 24px; font-weight: 800; color: #1a56db; text-decoration: none;">
+                TeamFinder
             </a>
-            <a href="{% url 'users:user_list' %}" style="text-decoration: none; color: #333; font-weight: 500;">
-                Участники
-            </a>
-        </nav>
+            
+            <nav style="display: flex; gap: 25px;">
+                <a href="{% url 'projects:project_list' %}" style="color: #333; text-decoration: none; font-weight: 500; font-size: 16px;">
+                    Главная
+                </a>
+                <a href="{% url 'users:user_list' %}" style="color: #333; text-decoration: none; font-weight: 500; font-size: 16px;">
+                    Участники
+                </a>
+            </nav>
+        </div>
 
-        <!-- Кнопки справа -->
-        <div class="header__actions" style="display: flex; gap: 20px; align-items: center;">
+        <!-- Правая часть: Кнопки и Профиль -->
+        <div style="display: flex; align-items: center; gap: 20px;">
             {% if user.is_authenticated %}
-                <a href="{% url 'projects:project_create' %}" class="black-button" style="text-decoration: none; background-color: #000; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 500; display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 18px; line-height: 1;">+</span> Создать проект
+                
+                <a href="{% url 'projects:project_create' %}" style="text-decoration: none; background-color: #000; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 500; font-size: 15px; display: flex; align-items: center; gap: 6px;">
+                    <span style="font-size: 18px;">+</span> Создать проект
                 </a>
                 
-                <a href="{% url 'users:user_detail' user.id %}" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #000; font-weight: 500;">
-                    {% if user.avatar %}
-                        <img src="{{ user.avatar.url }}" alt="Аватар" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
-                    {% else %}
-                        <img src="{% static 'images/default-avatar.png' %}" alt="Аватар" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
-                    {% endif %}
-                    <span>{{ user.first_name|default:user.username }}</span>
-                </a>
+                <!-- Профиль с выпадающим меню -->
+                <div style="position: relative; display: inline-block;">
+                    <div style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 5px;">
+                        {% if user.avatar %}
+                            <img src="{{ user.avatar.url }}" alt="Аватар" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'images/default-avatar.png' %}" alt="Аватар" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
+                        {% endif %}
+                        <span style="font-weight: 500; color: #000; font-size: 15px;">{{ user.first_name|default:user.username }}</span>
+                    </div>
+                    
+                    <!-- Само меню -->
+                    <div class="dropdown-menu" style="display: none; position: absolute; right: 0; top: 100%; background-color: #fff; min-width: 180px; box-shadow: 0px 4px 12px rgba(0,0,0,0.15); border-radius: 8px; border: 1px solid #eee; padding: 8px 0; z-index: 1000;">
+                        <a href="{% url 'users:user_detail' user.id %}" style="display: block; padding: 10px 20px; color: #333; text-decoration: none; font-size: 14px;">Мой профиль</a>
+                        <a href="{% url 'users:password_change' %}" style="display: block; padding: 10px 20px; color: #333; text-decoration: none; font-size: 14px;">Сменить пароль</a>
+                        <hr style="border: 0; border-top: 1px solid #eee; margin: 5px 0;">
+                        <a href="{% url 'users:logout' %}" style="display: block; padding: 10px 20px; color: #d32f2f; text-decoration: none; font-size: 14px;">Выйти</a>
+                    </div>
+                </div>
                 
-                <a href="{% url 'users:logout' %}" style="color: #888; text-decoration: none; font-size: 14px;">Выйти</a>
             {% else %}
-                <a href="{% url 'users:login' %}" style="text-decoration: none; color: #000; font-weight: 500;">Войти</a>
-                <a href="{% url 'users:register' %}" class="black-button" style="text-decoration: none; background-color: #000; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 500;">Регистрация</a>
+                <a href="{% url 'users:login' %}" style="text-decoration: none; color: #333; font-weight: 500; font-size: 16px;">Войти</a>
+                <a href="{% url 'users:register' %}" style="text-decoration: none; background-color: #000; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 500; font-size: 15px;">Регистрация</a>
             {% endif %}
         </div>
         
     </div>
 </header>
+
+<!-- CSS для работы выпадающего меню при наведении -->
+<style>
+    div:hover > .dropdown-menu {
+        display: block !important;
+    }
+</style>
