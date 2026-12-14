@@ -18,20 +18,21 @@
     </div>
     <p class="project-subtitle">Найдите интересный проект и присоединитесь к команде</p>
 
-    <div class="skills-filter">
-        <span class="filter-label">Фильтр по необходимым навыкам:</span>
-        <div class="filter-chips">
-            {% for skill in all_skills %}
-            <a href="?skill={{ skill }}"
-               class="filter-chip {% if active_skill == skill %}active{% endif %}">
-                {{ skill }}
+<div class="skills-filter" style="margin-bottom: 20px;">
+    <h3>Фильтр по необходимым навыкам:</h3>
+    <div class="filter-tags" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        {% for skill in all_skills %}
+            <a href="?skill={{ skill.name }}" 
+               style="padding: 5px 10px; border: 1px solid #ccc; border-radius: 15px; text-decoration: none; color: black;
+                      {% if active_skill == skill.name %}background: #eee; font-weight: bold;{% endif %}">
+                {{ skill.name }}
             </a>
-            {% endfor %}
-            {% if active_skill %}
-            <a href="/projects/list" class="filter-reset">Сбросить</a>
-            {% endif %}
-        </div>
+        {% endfor %}
+        {% if active_skill %}
+            <a href="/" style="padding: 5px 10px; color: red; text-decoration: none;">Сбросить</a>
+        {% endif %}
     </div>
+</div>
 
     <div class="projects-grid">
         {% for project in page_obj %}
